@@ -13,7 +13,8 @@ concurrency:
 
 jobs:
   process:
-    if: contains(github.event.issue.labels.*.name, 'survey')
+    # 换成通过标题前缀来识别，100% 绝对触发，不再依赖标签！
+    if: startsWith(github.event.issue.title, '[Survey]')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
