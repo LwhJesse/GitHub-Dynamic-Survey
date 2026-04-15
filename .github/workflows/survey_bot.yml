@@ -40,7 +40,8 @@ jobs:
           if git diff --staged --quiet; then exit 0; fi
           
           COMMIT_MSG="Auto-update survey stats from #${{ github.event.issue.number }}"
-          if[ -f "co_author.txt" ]; then
+          # 👇 修复了这行的空格问题
+          if [ -f "co_author.txt" ]; then
             AUTHOR_NAME=$(cat co_author.txt)
             COMMIT_MSG="$COMMIT_MSG
 
