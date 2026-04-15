@@ -1,0 +1,24 @@
+name: 📊 参与动态问卷调查
+description: 提交此问卷，后台机器人将自动计算数据并更新到主页！
+title: "[Survey] "
+labels: ["survey"]
+body:
+  - type: dropdown
+    id: q1
+    attributes:
+      label: 1. 你最喜欢的编程语言是什么？
+      options:
+        - Python
+        - C++
+        - JavaScript
+        - Rust
+    validations:
+      required: true
+  - type: checkboxes
+    id: q_author
+    attributes:
+      label: 2. 联合署名授权
+      description: 勾选此项，机器人将在自动提交数据时署上您的名字，您将成为本项目的官方 Contributor！
+      options:
+        - label: 我同意将我的 GitHub ID 加入贡献者墙
+          required: false
